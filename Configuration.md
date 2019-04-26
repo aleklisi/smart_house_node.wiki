@@ -49,6 +49,7 @@ Next go to file `priv/config.erl` and add tuple
   ]
 }
 ```
+
 where:
 * `serial` - indicates that it is serial based sensors group,
 * `serial_reader` - is an atom, module name that implements reading from serial, the implementation is json based, if you need you can replace the implementation for different data format and/or data source (internet, ...),
@@ -57,9 +58,17 @@ where:
   * `speed` - is a serial speed,
   * `?PROCESS_GROUP_NAME` - is a name of group of processes to which received data is send,
 * `repoters` - a list of consumers of data send from `serial_reader`, reporter is a tuple where first element is atom, module name of reporter, and second element is 2 element tuple where first element is an atom which is respective to the measurement from json as given as key, and second element is a reporter process group name.
+
 Notice that you ma have a reporter not receiving data directly form serial reader but also form other sources.
 
-
-
+Tested and supported sensors:
+* DHT 11
+* DSM501A
+* MQ-2
+* MQ-3
+* MQ-5
+* MQ-6
+* MQ-7
+* MQ-135
 
 
